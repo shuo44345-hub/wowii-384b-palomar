@@ -1,0 +1,132 @@
+# Build-verified port; official Palomar preflight pending.
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Two-domination and the number of distinct local triangle counts (WOWII 384b)"
+  description: >-
+    For every finite connected simple graph G on n > 2 vertices, let q
+    count the distinct numbers of triangles incident to its vertices,
+    including zero if it occurs. We establish that the minimum size of a
+    vertex set such that each vertex outside it has at least two neighbours
+    in the set is at most floor(n - q/2). This is Conjecture 384b of
+    Written on the Wall II. The development uses maximum cuts, reductions
+    based on local triangle counts and checked finite certificates, and
+    transports its finite labelled result to the public SimpleGraph
+    statement of Formal Conjectures.
+  authors:
+    - "Shuo Chen"
+  responsible_maintainers:
+    - "Shuo Chen"
+  license: "Apache-2.0"
+
+classification:
+  arxiv: ["math.CO"]
+  msc2020: ["05C69", "05C35"]
+
+sources:
+  - title: "Written on the Wall II: Conjectures of Graffiti.pc, Conjecture 384b"
+    contributors:
+      - name: "Ermelinda DeLaVina"
+        role: "Compiler of the problem collection"
+    type: "other"
+    location: "https://www.uhd.edu/academics/sciences/mathematics-statistics/wowii/"
+    relationship: "independently-proves"
+    note: "The cited collection poses the 2-domination bound; this development supplies a proof. No endorsement from the collection's compiler is asserted."
+  - title: "Two-domination and the number of distinct local triangle counts"
+    type: "paper"
+    location: "https://github.com/shuo44345-hub/wowii-384b-proof/blob/26bed06175449a587d8eba338254d859a3f31b8c/paper/TwoDomination384b.pdf"
+    relationship: "formalizes"
+    note: "Associated unsigned 23-page exposition of the same proof. Cited rather than redistributed in the prospective code-only registry repository. The paper has no open redistribution licence."
+  - title: "Graffiti.pc on the 2-domination number of a graph"
+    authors: ["Ermelinda DeLaViña", "Craig E. Larson", "Ryan Pepper", "Bill Waller"]
+    type: "paper"
+    location: "https://www.uhd.edu/documents/academics/sciences/gpcon2-dominmay17.pdf"
+    relationship: "background"
+    note: "Related research on upper bounds for 2-domination and the Graffiti.pc conjecture program; no claim of priority or dependence of the present formal proof on this paper."
+  - title: "Formal Conjectures: Written on the Wall II - Conjecture 384b"
+    authors: ["The Formal Conjectures Authors"]
+    type: "other"
+    location: "https://github.com/google-deepmind/formal-conjectures/blob/d688c5f4847c89d25c2415fbc05ba7e3eab68222/FormalConjectures/WrittenOnTheWallII/GraphConjecture384b.lean"
+    relationship: "background"
+    license: "Apache-2.0"
+    note: "Exact formal statement and definitions are used as the alignment target; the open theorem is not imported as a premise."
+
+related_formalizations:
+  - id: "https://github.com/shuo44345-hub/wowii-384b-proof/tree/26bed06175449a587d8eba338254d859a3f31b8c"
+    relationship: "adapts"
+    note: "Substantive original publicly released Lean 4.33.1 proof. This code-only project contains the complete source development and ports the same proof, not an independent new proof."
+  - id: "https://github.com/google-deepmind/formal-conjectures/tree/d688c5f4847c89d25c2415fbc05ba7e3eab68222"
+    relationship: "builds-on"
+    note: "Uses its SimpleGraph domination and local triangle definitions and theorem signature. The unproved theorem is not imported."
+
+status:
+  scope: >-
+    Exactly WOWII Conjecture 384b for arbitrary finite connected simple
+    graphs of order exceeding two. No restriction to bounded graph order
+    or to a particular graph family is made. The labelled auxiliary
+    theorem and bridge are proof ingredients. Original release was rebuilt;
+    The new pinned Lean 4.37.1 build succeeded for the full 703-module solution and independent Challenge. Official Comparator evidence is pending.
+    No claim is made that Lean checks the prose manuscript.
+  # The solution has no sorry; the independent Challenge has the deliberate hole.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+
+automation:
+  methods:
+    - method: "agent"
+      models: ["Astra (exact model versions and reasoning settings not recorded)"]
+      framework: "Astra AI assistant; exact original orchestration environment not recorded"
+      tool_setup: >-
+        AI assistance contributed to mathematical arguments, Lean
+        formalization, manuscript and verification. The original source
+        archive includes Python replay and audit scripts and Lean-checkable
+        witness certificates. The port uses mechanical module headers and four documented compatibility edits;
+        Shuo Chen directs the registration and repository decisions; AI assistance performs the migration and checks.
+      cost:
+        wall_time: "Not recorded for all work"
+        spend_usd: "Not tracked"
+        hardware: "Original hardware not recorded; migration checked in x86_64 Linux"
+      prompting_notes: "Original exact prompts and model settings not retained; public provenance credits Astra for mathematical arguments, formalization, manuscript, and verification."
+  spend_usd: "Not tracked"
+  notes: >-
+    Astra is credited as an AI assistant, not an author. Shuo Chen is the
+    confirmed responsible human (GitHub: shuo44345-hub) and directed the project. Exact original
+    model identifiers, configurations, and hardware were not retained.
+
+fidelity:
+  divergences: >-
+    No difference is intended from the original Formal Conjectures theorem:
+    identical graph class, connectedness, order restriction, triangle spectrum
+    and integer-floor bound. The original Lean 4.33.1 public statement and
+    bridge were independently rebuilt according to PR #10928. Comparator
+    equivalence for the port remains pending official mechanical preflight.
+    Novelty relative to all prior literature is not asserted.
+
+review:
+  status: "independently source-rebuilt and upstream statement reviewed (original release); port built locally; official Palomar preflight pending"
+  reviewers: ["rosewei201796 (GitHub)", "bocowgill (GitHub)"]
+  notes: >-
+    The PR author reports independent source archive SHA-256 verification,
+    rebuild of 703 modules and the three standard axioms.
+    On 2026-12-22 the upstream reviewer confirmed the final declaration
+    matches the header and requested Palomar registration and a formal_proof
+    annotation. This is not journal peer review and applies to the original
+    pinned release; PR #10928 remains open.
+    https://github.com/google-deepmind/formal-conjectures/pull/10928
+    https://github.com/google-deepmind/formal-conjectures/pull/10928#pullrequestreview-6453223389
+
+alignment:
+  namespace: "WrittenOnTheWallII.GraphConjecture384b"
+  statements:
+    - source: "WOWII Conjecture 384b"
+      lean: "WrittenOnTheWallII.GraphConjecture384b.conjecture384b"
+      module: "H384UpstreamFinishDec12"
+      status: "proved in original release; port compiled, official Comparator pending"
+      note: "Challenge reproduces the original header and exact defining expressions. The original proof reduces from the finite labelled theorem and proves the floor conversion."
+
+acknowledgements: >-
+  The Formal Conjectures Authors, Lean and Mathlib contributors, Astra
+  (AI assistance), and the independent upstream reviewers are acknowledged
+  for their stated roles.

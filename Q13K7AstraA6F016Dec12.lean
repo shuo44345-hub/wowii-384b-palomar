@@ -1,0 +1,27 @@
+module
+
+public import Q13K7AtlasRowCoverageKernelSpacingDec12
+public import Q13K7CountedAtlasData0Dec12
+
+@[expose] public section
+namespace Formal384b.K7ImportedRows
+open K7AssemblyData K7AtlasCover
+set_option maxRecDepth 16000
+set_option maxHeartbeats 3000000
+
+def codes_n6_old16 : List Nat := [14401,18721,21602,23042,41066,43946,49685,51125,41090,43970,49691,51131,57171,64115,68419,69217,54017,55457,58343,59783,72740,73537,75620,76417,72742,73539,75622,76419,77857,78577,79801,80521]
+theorem pass_n6_old16 : rowOK 5 62 cat6 codes_n6_old16=true := by decide +kernel
+#print axioms pass_n6_old16
+
+def codes_n6_old17 : List Nat := [15121,19441,22322,23762,42506,44645,50405,51845,42530,44651,50411,51851,64112,64819,69139,69859,54737,56177,59063,60503,73460,74180,76340,77060,73462,74182,76342,77062,79297,80017,80737,81457]
+theorem pass_n6_old17 : rowOK 5 63 cat6 codes_n6_old17=true := by decide +kernel
+#print axioms pass_n6_old17
+
+def codes_n6_old18 : List Nat := [20161,23041,23161,24481,56885,59765,59885,61205,56891,59771,59891,61211,77779,79219,79339,80659,56897,59777,59897,61217,77780,79220,79340,80660,77782,79222,79342,80662,82099,82897,83017,84121]
+theorem pass_n6_old18 : rowOK 5 126 cat6 codes_n6_old18=true := by decide +kernel
+#print axioms pass_n6_old18
+
+def codes_n6_old19 : List Nat := [20881,23761,23881,25201,57605,60485,60605,61925,57611,60491,60611,61931,78499,79939,80059,81379,57617,60497,60617,61937,78500,79940,80060,81380,78502,79942,80062,81382,82819,83539,83659,84259]
+theorem pass_n6_old19 : rowOK 5 127 cat6 codes_n6_old19=true := by decide +kernel
+#print axioms pass_n6_old19
+end Formal384b.K7ImportedRows

@@ -1,0 +1,8 @@
+.lake/
+replay-out/
+*.olean
+*.ilean
+*.trace
+*.o
+*.a
+*.so

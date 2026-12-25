@@ -1,0 +1,6 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "H384UpstreamFinishDec12",
+  "theorem_names": ["WrittenOnTheWallII.GraphConjecture384b.conjecture384b"],
+  "permitted_axioms": ["propext", "Quot.sound", "Classical.choice"]
+}
