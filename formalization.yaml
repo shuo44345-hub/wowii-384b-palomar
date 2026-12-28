@@ -1,4 +1,4 @@
-# Build-verified port; official Palomar preflight pending.
+# Build-verified port. See status and review for commit-specific preflight evidence.
 # yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
 version: "v0.4"
 
@@ -38,6 +38,11 @@ sources:
     location: "https://github.com/shuo44345-hub/wowii-384b-proof/blob/26bed06175449a587d8eba338254d859a3f31b8c/paper/TwoDomination384b.pdf"
     relationship: "formalizes"
     note: "Associated unsigned 23-page exposition of the same proof. Cited rather than redistributed in the prospective code-only registry repository. The paper has no open redistribution licence."
+  - title: "Sniper: computer-assisted candidate for WOWII 384b"
+    type: "other"
+    location: "https://github.com/FlareZ123/sniper/blob/e17a5a1fa21fb5f03c516ad24f956e99ce41f664/problems/wowii-384b-distinct-triangles-2domination/im-results/complete-candidate-agent35.md"
+    relationship: "background"
+    note: "Earlier dated work on the same statement. The cited December 4, 2026 commit describes the candidate as complete but not independently verified. No claim of priority over this work."
   - title: "Graffiti.pc on the 2-domination number of a graph"
     authors: ["Ermelinda DeLaViña", "Craig E. Larson", "Ryan Pepper", "Bill Waller"]
     type: "paper"
@@ -53,6 +58,9 @@ sources:
     note: "Exact formal statement and definitions are used as the alignment target; the open theorem is not imported as a premise."
 
 related_formalizations:
+  - id: "https://github.com/Asad-Shahab/math-results/tree/0182dd24d64ba9b96297bfc5d2949c4e4ceb4d01/graffiti/384b"
+    relationship: "other"
+    note: "Earlier dated Lean development of WOWII 384b (December 7, 2026, UTC). Its labelled-graph omission-set formulation gives the same bound by taking complements. The cited source reports a Lean 4.10 proof. We have not independently rebuilt that archive."
   - id: "https://github.com/shuo44345-hub/wowii-384b-proof/tree/26bed06175449a587d8eba338254d859a3f31b8c"
     relationship: "adapts"
     note: "Substantive original publicly released Lean 4.33.1 proof. This code-only project contains the complete source development and ports the same proof, not an independent new proof."
@@ -65,9 +73,11 @@ status:
     Exactly WOWII Conjecture 384b for arbitrary finite connected simple
     graphs of order exceeding two. No restriction to bounded graph order
     or to a particular graph family is made. The labelled auxiliary
-    theorem and bridge are proof ingredients. Original release was rebuilt;
-    The new pinned Lean 4.37.1 build succeeded for the full 703-module solution and independent Challenge. Official Comparator evidence is pending.
-    No claim is made that Lean checks the prose manuscript.
+    theorem and bridge are proof ingredients. A third party reports rebuilding
+    the 703 solution modules of the original release; the port compiles with
+    Lean 4.37.1. The full Palomar preflight passed for revision 269d4083af6f26eab820c048b9976da947d97e7d
+    (run 51822388621). A later submission requires its own fixed-revision
+    preflight. Neither this nor the original build verifies the prose manuscript.
   # The solution has no sorry; the independent Challenge has the deliberate hole.
   sorry_count: 0
   sorry_in_definitions: 0
@@ -100,20 +110,22 @@ fidelity:
     No difference is intended from the original Formal Conjectures theorem:
     identical graph class, connectedness, order restriction, triangle spectrum
     and integer-floor bound. The original Lean 4.33.1 public statement and
-    bridge were independently rebuilt according to PR #10928. Comparator
-    equivalence for the port remains pending official mechanical preflight.
-    Novelty relative to all prior literature is not asserted.
+    bridge were independently rebuilt according to PR #10928. The prior full
+    Palomar preflight on the port at revision 269d4083af6f26eab820c048b9976da947d97e7d passed;
+    results apply only to the revision checked. We do not claim to be the first
+    to solve or to formalize the problem.
 
 review:
-  status: "independently source-rebuilt and upstream statement reviewed (original release); port built locally; official Palomar preflight pending"
+  status: "Original source independently rebuilt; upstream statement compared. Lean 4.37.1 port built; full Palomar preflight passed on the previous specified revision."
   reviewers: ["rosewei201796 (GitHub)", "bocowgill (GitHub)"]
   notes: >-
     The PR author reports independent source archive SHA-256 verification,
     rebuild of 703 modules and the three standard axioms.
     On 2026-12-22 the upstream reviewer confirmed the final declaration
     matches the header and requested Palomar registration and a formal_proof
-    annotation. This is not journal peer review and applies to the original
-    pinned release; PR #10928 remains open.
+    annotation. These comments apply to the original pinned release, not to
+    the manuscript. They do not constitute journal peer review. The prior
+    port preflight is independently identified at https://github.com/shuo44345-hub/wowii-384b-palomar/actions/runs/51822388621.
     https://github.com/google-deepmind/formal-conjectures/pull/10928
     https://github.com/google-deepmind/formal-conjectures/pull/10928#pullrequestreview-6453223389
 
@@ -123,7 +135,7 @@ alignment:
     - source: "WOWII Conjecture 384b"
       lean: "WrittenOnTheWallII.GraphConjecture384b.conjecture384b"
       module: "H384UpstreamFinishDec12"
-      status: "proved in original release; port compiled, official Comparator pending"
+      status: "Proved in original release; port compiled; previous full preflight passed for the revision identified in status.scope."
       note: "Challenge reproduces the original header and exact defining expressions. The original proof reduces from the finite labelled theorem and proves the floor conversion."
 
 acknowledgements: >-

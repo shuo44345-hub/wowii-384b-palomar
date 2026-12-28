@@ -1,8 +1,9 @@
 # Two-domination and distinct local triangle counts (WOWII 384b)
 
-**BUILD-VERIFIED PORT — official Palomar preflight pending.**
-The original proof is an independently replayed Lean 4.33.1 release; this
-port builds with Lean 4.37.1 and retains the original statement.
+**Lean 4.37.1 port of a separately developed proof; no claim to first solution.**
+The original Lean 4.33.1 release was rebuilt from source by a third party.
+The full Palomar preflight passed for [revision `269d4083`](https://github.com/shuo44345-hub/wowii-384b-palomar/actions/runs/51822388621).
+That run verifies that snapshot only; it is not a registry entry or journal review.
 
 ## Mathematical claim
 
@@ -18,8 +19,15 @@ The problem is an upper bound relating local triangle structure to a global
 domination invariant. It is relevant to graph theorists researching dominating
 sets, extremal graph parameters and computer-generated Graffiti conjectures.
 The collection itself identifies the problem; related work on Graffiti.pc
-and 2-domination studies bounds using other graph invariants. We claim no
-independent literature-wide priority and do not claim journal peer review.
+and 2-domination studies bounds using other graph invariants. This submission records an independently developed proof, not priority for the
+mathematical result or journal peer review.
+
+## Earlier work on the same statement
+
+- The [Sniper project’s dated 384b manuscript](https://github.com/FlareZ123/sniper/blob/e17a5a1fa21fb5f03c516ad24f956e99ce41f664/problems/wowii-384b-distinct-triangles-2domination/im-results/complete-candidate-agent35.md) describes a computer-assisted candidate for the same bound. Its December 4, 2026 commit labels it a complete candidate still awaiting independent verification.
+- The [Asad-Shahab Lean development](https://github.com/Asad-Shahab/math-results/tree/0182dd24d64ba9b96297bfc5d2949c4e4ceb4d01/graffiti/384b) was committed December 7, 2026 (UTC). Its labelled-graph statement asks for an omission set with twice its size at least the number of distinct triangle counts. Taking the complement gives the same two-domination inequality. The source reports a Lean 4.10 proof; we have not rebuilt that archive.
+
+These are earlier dated records, not a determination of who first proved the theorem. The distinct contribution documented here is our Lean development, its bridge to the published `SimpleGraph` statement, and the third-party source rebuild of the original release.
 
 ## Proof architecture in the original development
 
@@ -57,7 +65,7 @@ No additional result or stronger novelty claim is made.
 - [Original source repository](https://github.com/shuo44345-hub/wowii-384b-proof/tree/26bed06175449a587d8eba338254d859a3f31b8c).
 - [Associated unsigned manuscript (23 pages)](https://github.com/shuo44345-hub/wowii-384b-proof/blob/26bed06175449a587d8eba338254d859a3f31b8c/paper/TwoDomination384b.pdf), cited only; manuscript licence is separate.
 - [Original rebuild report](https://github.com/shuo44345-hub/wowii-384b-proof/blob/26bed06175449a587d8eba338254d859a3f31b8c/proof/REBUILD.md): 703/703 local modules.
-- [Independent upstream review](https://github.com/google-deepmind/formal-conjectures/pull/10928): reported archive SHA-256 verification, independent clean build, exact statement alignment, and standard axioms only. PR not merged as of 2026-12-25.
+- [Third-party rebuild report in upstream PR #10928](https://github.com/google-deepmind/formal-conjectures/pull/10928): the PR author, `rosewei201796`, reports checking the archive SHA-256, rebuilding all 703 source modules and finding only the three standard axioms. [The upstream reviewer](https://github.com/google-deepmind/formal-conjectures/pull/10928#pullrequestreview-6453223389) confirmed the statement header and requested a registry link. These reports concern the original release; they do not certify the prose manuscript.
 - E. DeLaViña, C. E. Larson, R. Pepper and B. Waller, [Graffiti.pc on the 2-domination number of a graph](https://www.uhd.edu/documents/academics/sciences/gpcon2-dominmay17.pdf), background, not claimed as a proof dependency.
 
 AI-assisted work is disclosed in formalization.yaml. The original release
@@ -79,9 +87,9 @@ lake build Challenge
 lake env lean H384UpstreamFinishDec12.lean
 ```
 
-Run the official full Palomar preflight on the fixed public commit before
-submission. The accompanying private evidence package preserves the original
-release checksums; the reserved manuscript is cited, not republished.
+For each submission, use the full Palomar preflight on the exact public commit.
+The earlier [passing workflow](https://github.com/shuo44345-hub/wowii-384b-palomar/actions/runs/51822388621) ran both profile resolution and verification
+for `269d4083af6f26eab820c048b9976da947d97e7d`. The manuscript is cited, not republished.
 
 ## Licence
 
